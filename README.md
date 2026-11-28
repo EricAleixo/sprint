@@ -12,25 +12,56 @@
 
 ## Instalação
 
+Clone e compile (igual em qualquer sistema):
+
 ```bash
 git clone <url-do-repositorio>
 cd sprint
 mvn package
 ```
 
-O build gera `target/sprint.jar`, um jar único criado com o maven-shade. Você pode rodá-lo de dois jeitos:
+O build gera `target/sprint.jar`, um jar único criado com o maven-shade. Ele roda em qualquer sistema:
 
 ```bash
 java -jar target/sprint.jar <comando>
-# ou, com o atalho
-./bin/sprint <comando>
 ```
 
-Para usar `sprint` de qualquer lugar, crie um link simbólico para o atalho:
+Para usar `sprint` de qualquer lugar, siga o passo do seu sistema.
+
+### Linux / macOS
+
+O atalho `bin/sprint` é um script bash. Crie um link simbólico para ele:
 
 ```bash
+chmod +x bin/sprint
 sudo ln -s "$(pwd)/bin/sprint" /usr/local/bin/sprint
 ```
+
+Depois é só rodar `sprint <comando>`.
+
+### Windows
+
+O atalho é o `bin\sprint.cmd`. No Windows, links simbólicos pedem permissão de administrador, então o caminho mais simples é adicionar a pasta `bin` ao `PATH`.
+
+PowerShell, dentro da pasta do projeto:
+
+```powershell
+[Environment]::SetEnvironmentVariable("Path", $env:Path + ";" + (Resolve-Path .\bin).Path, "User")
+```
+
+Feche e abra o terminal, e então rode `sprint <comando>`.
+
+Pela interface: *Configurações do sistema → Variáveis de ambiente → Path → Novo* e informe o caminho completo da pasta `bin`.
+
+Se preferir um link simbólico mesmo (PowerShell como administrador):
+
+```powershell
+New-Item -ItemType SymbolicLink -Path "C:\Windows\sprint.cmd" -Target "$((Get-Location).Path)\bin\sprint.cmd"
+```
+
+No Git Bash ou no WSL, use os passos de Linux.
+
+> Se o banner ou as cores aparecerem quebrados no `cmd.exe`, use o Windows Terminal ou rode `chcp 65001`.
 
 ## Início rápido
 
