@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Atalho: sprint <comando>  (rode `mvn package` antes). Funciona também via link simbólico.
+DIR="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
+exec java -jar "$DIR/../target/sprint.jar" "$@"
